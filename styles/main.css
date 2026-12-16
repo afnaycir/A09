@@ -1,7 +1,9 @@
-/* custom property */
 :root {
     --accent-color: #800000;
     --gradient-color: #f6bb73;
+    --light-menu-color: white;
+    --mid-menu-color: antiquewhite;
+    --dark-menu-color: black;
 }
 
 /* reset */
@@ -85,7 +87,79 @@ header img {
     max-width: 80px;
 }
 
+/* NAVIGATION */
+
+.navbar {
+    background-color: var(--accent-color);
+}
+
+.navbar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.menu > li {
+    flex-basis: 20%;
+    text-align: center;
+    position: relative;
+}
+
+.navbar a {
+    display: block;
+    padding: 1em;
+    text-decoration: none;
+    color: var(--light-menu-color);
+    margin: 0 1px 2px;
+}
+
+.navbar a:hover,
+.navbar a:focus,
+.navbar .current {
+    background-color: var(--mid-menu-color);
+    color: var(--dark-menu-color);
+}
+
+/* DROPDOWN SUBMENUS */
+
+.submenu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-color: var(--accent-color);
+    display: none;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li:hover > .submenu {
+    display: block;
+}
+
+.submenu > li a {
+    margin: 0 2px 2px;
+}
+
+.menu > li:first-child a {
+    margin-left: 0;
+}
+
+.menu > li:last-child a {
+    margin-right: 0;
+}
+
+small {
+    margin-left: .25em;
+}
+
 /* main layout */
+
 main {
     display: flex;
     padding: 0 1em 1em;
@@ -111,13 +185,15 @@ main img {
 }
 
 /* guest speaker images */
+
 aside img {
     width: 100%;
     min-width: 40px;
     max-width: 75px;
 }
 
-/* featured speaker section */
+/* featured speaker */
+
 .featured {
     border-top: 2px solid var(--accent-color);
     border-bottom: 2px solid var(--accent-color);
@@ -133,6 +209,7 @@ aside img {
 }
 
 /* speaker page */
+
 .speaker h1 {
     color: var(--accent-color);
 }
@@ -154,7 +231,14 @@ aside img {
     max-width: 250px;
 }
 
+/* ticket package circles */
+
+section ul {
+    list-style-type: circle;
+}
+
 /* footer */
+
 footer {
     background-color: var(--accent-color);
 }
@@ -165,7 +249,8 @@ footer p {
     padding: 1em 0;
 }
 
-/* CSS class */
+/* utility class */
+
 .large {
     font-size: 125%;
 }
